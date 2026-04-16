@@ -1,41 +1,41 @@
-# Telegram-бот для записи на маникюр
+# Telegram bot for manicure appointment booking
 
-Бот автоматизирует запись клиентов и напоминания:
-- выбор услуги (`гель-лак` или `наращивание`);
-- выбор даты и свободного времени;
-- подтверждение записи и выдача `.ics` файла в календарь;
-- просмотр активных записей и истории;
-- отмена и перенос записи;
-- уведомления мастеру о новых/отмененных/перенесенных записях;
-- автонапоминания клиенту за 24 часа и за 2 часа до визита.
+This bot automates client bookings and reminders:
+- Select a service (e.g., `gel polish` or `extensions`)
+- Choose a date and available time slot
+- Confirm the booking and receive a `.ics` calendar file
+- View active bookings and booking history
+- Cancel or reschedule a booking
+- Notify the master about new, canceled, or rescheduled bookings
+- Automatic reminders to the client 24 hours and 2 hours before the visit
 
-## Возможности
+## Features
 
-- **Ограничение слотов:** один временной слот может быть занят только одним клиентом.
-- **Ограничение активных записей:** у клиента может быть только одна будущая запись одновременно.
-- **Рабочие часы:** слоты формируются в диапазоне `09:00–20:00` с шагом `30` минут.
-- **Минимальный горизонт записи:** запись возможна не ранее чем через `4` часа от текущего момента.
-- **Напоминания:** отправляются каждые 10 минут по окнам `24h ±10 мин` и `2h ±10 мин`.
+- **Slot exclusivity:** a time slot can be taken by only one client.
+- **Single active booking:** a client may have only one upcoming booking at a time.
+- **Working hours:** slots are generated between `09:00–20:00` with 30-minute steps.
+- **Minimum lead time:** bookings must be made at least `4` hours in advance.
+- **Reminders:** sent every 10 minutes within the `24h ±10min` and `2h ±10min` windows.
 
-## Быстрый старт
+## Quick start
 
-1. Создай бота через `@BotFather` и получи токен.
-2. Скопируй переменные окружения:
+1. Create a bot via `@BotFather` and get the bot token.
+2. Copy environment variables:
 
 ```bash
 cp .env.example .env
 ```
 
-3. Заполни `.env`:
+3. Fill in `.env`:
 
 ```env
 BOT_TOKEN=your_real_token
 OWNER_CHAT_ID=your_telegram_chat_id
 ```
 
-Где `OWNER_CHAT_ID` — Telegram ID мастера, который получает служебные уведомления о записях.
+`OWNER_CHAT_ID` is the Telegram ID of the master who receives service notifications about bookings.
 
-4. Установи зависимости и запусти:
+4. Install dependencies and run:
 
 ```bash
 python3 -m venv .venv
@@ -44,26 +44,26 @@ pip install -r requirements.txt
 python bot.py
 ```
 
-## Команды и кнопки
+## Commands and buttons
 
-### Команды
-- `/start` — открыть главное меню.
-- `/cancel` — отменить текущий шаг FSM-сценария.
+### Commands
+- `/start` — open the main menu
+- `/cancel` — cancel the current step of the FSM flow
 
-### Кнопки меню
-- `📝 Записаться`
-- `📋 Мои записи`
-- `🕓 История`
-- `✏️ Перенести`
-- `🗑 Отменить запись`
+### Menu buttons
+- `📝 Book`
+- `📋 My bookings`
+- `🕓 History`
+- `✏️ Reschedule`
+- `🗑 Cancel booking`
 
-## Хранилище
+## Storage
 
-- Данные сохраняются в `appointments.db` (SQLite).
-- В таблице хранятся записи, время создания и флаги отправки напоминаний.
+- Data is stored in `appointments.db` (SQLite).
+- The database stores bookings, creation times, and reminder flags.
 
-## Важные файлы
+## Important files
 
-- `bot.py` — вся логика бота (FSM, обработчики, репозиторий, напоминания).
-- `.env.example` — шаблон переменных окружения.
-- `requirements.txt` — зависимости проекта.
+- `bot.py` — main bot logic (FSM, handlers, repository, reminders)
+- `.env.example` — environment variables template
+- `requirements.txt` — project dependencies
