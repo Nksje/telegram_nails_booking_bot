@@ -712,7 +712,7 @@ def register_handlers(
     # ════════════════════════════════════════════
     #  🕓 History
     # ════════════════════════════════════════════
-    @dp.message(F.text == "🕓 History")
+    @dp.message(F.text == "🕓 Booking History")
     async def history(message: Message) -> None:
         rows = repo.get_user_history(message.from_user.id)
         if not rows:
